@@ -40,6 +40,13 @@ try {
   await page.click('#remove-spin');
   await page.waitForSelector('#result.open', { timeout: 8000 });
   assert.match(await page.textContent('#reset'), /1/);
+  // tapping Reset mid-spin is ignored, so the announced winner matches the wheel
+  await page.click('#close-result');
+  await page.click('#spin');
+  await page.waitForTimeout(300);
+  await page.click('#reset', { force: true });
+  await page.waitForSelector('#result.open', { timeout: 8000 });
+  assert.match(await page.textContent('#reset'), /1 removed/, 'reset ignored during spin');
   await page.click('#close-result');
   await page.click('#reset');
   assert.equal(await page.locator('#reset').isVisible(), false);

@@ -14,7 +14,7 @@ export function unlock() {
   try {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!ctx && AC) ctx = new AC();
-    if (ctx && ctx.state === 'suspended') ctx.resume();
+    if (ctx && ctx.state !== 'running') ctx.resume();
   } catch { ctx = null; }
 }
 

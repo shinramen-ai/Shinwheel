@@ -278,7 +278,7 @@ $('wheel').onclick = spin;
 $('again').onclick = spin;
 $('remove-spin').onclick = removeAndSpin;
 $('close-result').onclick = () => closeOverlay('result');
-$('reset').onclick = () => { active = current.options.slice(); removed = 0; renderWheel(); };
+$('reset').onclick = () => { if (spinning) return; active = current.options.slice(); removed = 0; renderWheel(); };
 $('clear-history').onclick = () => { current.history = []; save(); renderHistory(); };
 $('mute').onclick = () => { sound.setMuted(!sound.isMuted()); sound.unlock(); renderMute(); };
 for (const id of ['result', 'sheet']) $(id).addEventListener('click', e => { if (e.target.id === id) closeOverlay(id); });
