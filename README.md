@@ -14,7 +14,7 @@ A no-ads wheel spinner you can install on your iPhone home screen. Make wheels f
 2. Tap **Share** → **Add to Home Screen** → **Add**.
 3. Open it from the new icon. It runs full-screen like an app.
 
-Your wheels are stored on the phone itself. Deleting the app's data (or Safari's website data) deletes them.
+Your wheels are stored on the phone itself, inside the installed app (wheels made in a regular Safari tab stay in Safari). Deleting the app or Safari's website data deletes them.
 
 ## Development
 No build step. Serve the folder (`python3 -m http.server`) and open it.
