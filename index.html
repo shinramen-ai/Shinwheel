@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wheel Spinner</title>
+<meta name="description" content="Spin a wheel of your own options. Save wheels, weight the odds, no ads.">
+<meta name="theme-color" content="#ff5a36">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Spinner">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<section id="view-list" class="view">
+  <header class="bar">
+    <h1>Wheels</h1>
+  </header>
+  <main class="content">
+    <ul id="list"></ul>
+    <p id="empty" class="hint" hidden>No wheels yet. Make one below.</p>
+    <button id="new-wheel" class="big">+ New wheel</button>
+  </main>
+</section>
+
+<section id="view-wheel" class="view" hidden>
+  <header class="bar">
+    <button id="back" class="link" aria-label="Back to wheels">‹ Wheels</button>
+    <h2 id="wheel-title"></h2>
+    <div class="bar-end">
+      <button id="mute" class="icon" aria-label="Sound on"></button>
+      <button id="edit" class="link">Edit</button>
+    </div>
+  </header>
+  <main class="content">
+    <div class="stage">
+      <div class="pointer" aria-hidden="true"></div>
+      <canvas id="wheel" aria-label="Wheel"></canvas>
+    </div>
+    <p id="no-options" class="hint" hidden>This wheel has no options yet. Tap Edit to add some.</p>
+    <button id="spin" class="big spin">Spin</button>
+    <button id="reset" class="chip" hidden></button>
+    <div class="history">
+      <div class="history-head">
+        <h3>Recent spins</h3>
+        <button id="clear-history" class="link small">Clear</button>
+      </div>
+      <ol id="history-list"></ol>
+      <p id="no-history" class="hint">Nothing yet. Give it a spin.</p>
+    </div>
+  </main>
+</section>
+
+<section id="view-edit" class="view" hidden>
+  <header class="bar">
+    <span></span>
+    <h2>Edit wheel</h2>
+    <div class="bar-end"><button id="done" class="link strong">Done</button></div>
+  </header>
+  <main class="content">
+    <label class="field">Name
+      <input id="wheel-name" type="text" placeholder="e.g. Dinner tonight" autocomplete="off" enterkeyhint="next">
+    </label>
+    <div class="opt-head"><span>Options</span><span>Weight</span><span></span></div>
+    <ul id="opt-list"></ul>
+    <button id="add-opt" class="big ghost">+ Add option</button>
+    <p class="hint">Weight sets the odds: an option with weight 2 gets twice the slice of weight 1.</p>
+  </main>
+</section>
+
+<div id="result" class="overlay" aria-live="polite">
+  <div class="sheet-card">
+    <p class="eyebrow">The wheel says</p>
+    <p id="result-label"></p>
+    <div class="row">
+      <button id="again" class="big">Spin again</button>
+      <button id="remove-spin" class="big ghost">Remove &amp; spin</button>
+    </div>
+    <button id="close-result" class="link">Close</button>
+  </div>
+</div>
+
+<div id="sheet" class="overlay">
+  <div class="sheet-card">
+    <p id="sheet-title" class="eyebrow"></p>
+    <div id="sheet-actions"></div>
+  </div>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
